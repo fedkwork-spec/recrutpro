@@ -1,10 +1,10 @@
 "use client"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { useParams } from "next/navigation"
 import Link from "next/link"
 import { supabase } from "@/lib/supabase"
 
-export default function OffreDetail() {
+function OffreContent() {
   const params = useParams()
   const slug = params.slug as string
   const [offre, setOffre] = useState<any>(null)
@@ -41,5 +41,13 @@ export default function OffreDetail() {
         Postuler à cette offre
       </Link>
     </div>
+  )
+}
+
+export default function OffreDetail() {
+  return (
+    <Suspense fallback={<div style={{ padding: 40, fontFamily: "sans-serif" }}>Chargement...</div>}>
+      <OffreContent />
+    </Suspense>
   )
 }
