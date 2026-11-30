@@ -8,7 +8,11 @@ export default function Home() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    supabase.from("offres").select("*").order("created_at", { ascending: false }).then(({ data }) => {
+    supabase.from("offres").select("*").order("created_at", { ascending: false }).then(({ data, error }) => {
+      if (error) {
+        console.log("ERREUR OFFRES:", error.message)
+        alert("Erreur Supabase: " + error.message)
+      }
       setOffres(data || [])
       setLoading(false)
     })
@@ -36,7 +40,7 @@ export default function Home() {
           {offres.map((o) => (
             <div key={o.id} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 20 }}>
               <h2 style={{ margin: "0 0 8px" }}>{o.titre}</h2>
-              <p style={{ margin: "0 0 8px", color: "#555" }}>{o.entreprise} • 📍 {o.quartier}</p>
+              <p style={{ margin: "0 0 8px", color: "#555" }}>{o.entreprise} • 📍 {o.lieu}</p>
               <p style={{ margin: "0 0 8px", fontWeight: "bold" }}>💰 {o.salaire}</p>
               {o.avantages && <p style={{ margin: "0 0 8px", fontSize: 14, color: "#2e7d32" }}>✅ {o.avantages}</p>}
               <p style={{ margin: "0 0 16px" }}>{o.description?.slice(0, 150)}...</p>
